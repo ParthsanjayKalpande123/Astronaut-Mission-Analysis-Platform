@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AeroLogic | Analysis Engine</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div id="authPage" class="d-flex align-items-center justify-content-center">
+  <div class="auth-card fade-in">
+    <div class="engine-logo mb-3">◈</div>
+    <h3 id="authTitle" class="fw-bold">AeroLogic</h3>
+    <p id="authSub" class="text-muted mb-4 small">Personnel Flight Analytics</p>
+    
+    <input type="text" id="userInput" class="form-control mb-3" placeholder="Username">
+    <input type="password" id="passInput" class="form-control mb-4" placeholder="Access Key">
+    <button id="mainBtn" class="btn btn-dark w-100 py-2 mb-3" onclick="handleAuth()">Login</button>
+    <p class="small text-muted"><a href="javascript:void(0)" onclick="toggleAuth()">Create Account</a></p>
+  </div>
+</div>
+
+<div id="loaderPage" class="d-none flex-column align-items-center justify-content-center">
+  <div class="spinner-border text-primary mb-3" role="status"></div>
+  <h5 class="fw-bold">Generating Insights...</h5>
+  <div class="progress w-50 mt-2" style="height: 6px;">
+    <div id="progressBar" class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar" style="width: 0%"></div>
+  </div>
+</div>
+
+<div id="dashboard" class="container-fluid py-4 d-none">
+  <header class="mb-4 d-flex justify-content-between align-items-center border-bottom pb-3 fade-in">
+    <h2 class="fw-bold m-0 text-dark">Space mission Analysis Dashboard</h2>
+    <button class="btn btn-secondary btn-sm" onclick="location.reload()">Terminate Session</button>
+  </header>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-2"><div class="stat-card slide-up" style="animation-delay: 0.1s"><h6>Personnel</h6><h3 id="total">0</h3></div></div>
+    <div class="col-md-2"><div class="stat-card slide-up" style="animation-delay: 0.2s"><h6>Hours Logged</h6><h3 id="totalTime">0</h3></div></div>
+    <div class="col-md-2"><div class="stat-card slide-up" style="animation-delay: 0.3s"><h6>Nations</h6><h3 id="countries">0</h3></div></div>
+    <div class="col-md-2"><div class="stat-card slide-up" style="animation-delay: 0.4s"><h6>Avg Duration</h6><h3 id="avgTime">0</h3></div></div>
+    <div class="col-md-2"><div class="stat-card slide-up" style="animation-delay: 0.5s"><h6>Record</h6><h3 id="maxFlights">0</h3></div></div>
+    <div class="col-md-2"><div class="stat-card slide-up" style="animation-delay: 0.6s"><h6>Parity</h6><h3 id="femRep">0%</h3></div></div>
+  </div>
+
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <div class="analysis-card slide-up" style="animation-delay: 0.7s">
+        <div class="card-label">Top Flight Duration Leaders</div>
+        <canvas id="timeLeaderChart"></canvas>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="analysis-card slide-up" style="animation-delay: 0.8s">
+        <div class="card-label">Regional Presence</div>
+        <canvas id="nationalityChart"></canvas>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="analysis-card slide-up" style="animation-delay: 0.9s">
+        <div class="card-label">Mission Profiles</div>
+        <canvas id="missionFreqChart"></canvas>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="analysis-card slide-up" style="animation-delay: 1.0s">
+        <div class="card-label">Gender Demographics</div>
+        <canvas id="genderChart"></canvas>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="analysis-card slide-up" style="animation-delay: 1.1s">
+        <div class="card-label">Avg Time by Gender</div>
+        <canvas id="genderTimeChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <footer class="mt-5 p-4 intelligence-box fade-in" style="animation-delay: 1.3s">
+    <h5 class="fw-bold mb-3">Final Intelligence Report</h5>
+    <div id="analysisSummary" class="text-secondary small lh-lg"></div>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
